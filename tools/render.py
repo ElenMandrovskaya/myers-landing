@@ -158,7 +158,7 @@ page = f'''<!DOCTYPE html>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="css/main.css?v=18">
+  <link rel="stylesheet" href="css/main.css?v=19">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -193,9 +193,8 @@ page = f'''<!DOCTYPE html>
       <div class="hero__media">
         <picture>
           <source media="(max-width: 767px)" srcset="img/living-panel-m.webp">
-          <img class="hero__poster" src="media/hero-poster.webp" alt="" fetchpriority="high">
+          <img class="hero__poster" src="img/living-panel.webp" alt="" fetchpriority="high">
         </picture>
-        <video class="hero__video" muted playsinline preload="none" data-src="media/hero-film.mp4?v=2" data-src-m="media/hero-film-m.mp4?v=1" aria-hidden="true"></video>
       </div>
       <div class="container hero__content">
         <span class="hero__badge" data-reveal><i></i>Smart home · Security · Energy</span>
@@ -274,8 +273,9 @@ page = f'''<!DOCTYPE html>
     <!-- Why Myers: full-width second hero -->
     <section class="why" id="why" aria-labelledby="why-title">
       <picture class="why__bg">
-        <img src="img/living-panel.webp" alt="" loading="lazy" decoding="async">
+        <img src="media/hero-poster.webp" alt="" loading="lazy" decoding="async">
       </picture>
+      <video class="why__video" muted playsinline loop preload="none" data-src="media/hero-film.mp4?v=2" data-src-m="media/hero-film-m.mp4?v=1" aria-hidden="true"></video>
       <div class="container why__inner">
         <div class="why__head" data-reveal>
           <span class="eyebrow">Why Myers</span>
@@ -368,7 +368,7 @@ page = f'''<!DOCTYPE html>
     <video class="lightbox__video" src="media/myers-film.mp4" poster="media/film-poster.webp" controls playsinline preload="none"></video>
   </div>
 
-  <script src="js/main.js?v=7"></script>
+  <script src="js/main.js?v=8"></script>
   <script src="js/cookies.js?v=1"></script>
 </body>
 </html>

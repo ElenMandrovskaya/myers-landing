@@ -34,20 +34,26 @@
   $$('.mobile-menu a').forEach(function (a) { a.addEventListener('click', function () { setMenu(false); }); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setMenu(false); });
 
-  /* ---------- Hero video: muted, soft fade at the loop; vertical cut on phones ---------- */
-  var heroVideo = $('.hero__video');
+  /* ---------- Film background in the "Built for the way you live" block: loads and plays only while visible ---------- */
+  var whyVideo = $('.why__video');
   var saveData = navigator.connection && navigator.connection.saveData;
-  if (heroVideo && !reduceMotion && !saveData) {
-    window.addEventListener('load', function () {
-      heroVideo.src = window.matchMedia('(max-width: 767px)').matches ? heroVideo.dataset.srcM : heroVideo.dataset.src;
-      heroVideo.addEventListener('playing', function () { heroVideo.classList.add('is-on'); });
-      heroVideo.addEventListener('timeupdate', function () {
-        var left = heroVideo.duration - heroVideo.currentTime;
-        heroVideo.classList.toggle('is-on', heroVideo.currentTime > 0.1 && left > 1.2);
-      });
-      heroVideo.addEventListener('ended', function () { heroVideo.currentTime = 0; heroVideo.play(); });
-      heroVideo.play().catch(function () {});
+  if (whyVideo && !reduceMotion && !saveData && 'IntersectionObserver' in window) {
+    var loaded = false;
+    whyVideo.addEventListener('timeupdate', function () {
+      var left = whyVideo.duration - whyVideo.currentTime;
+      whyVideo.classList.toggle('is-on', whyVideo.currentTime > 0.1 && left > 1.2);
     });
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) {
+        if (!loaded) {
+          loaded = true;
+          whyVideo.src = window.matchMedia('(max-width: 767px)').matches ? whyVideo.dataset.srcM : whyVideo.dataset.src;
+        }
+        whyVideo.play().catch(function () {});
+      } else if (loaded) {
+        whyVideo.pause();
+      }
+    }, { threshold: 0.15 }).observe(whyVideo.parentNode);
   }
 
   /* ---------- Reveal on scroll ---------- */
