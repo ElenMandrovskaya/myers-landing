@@ -1,0 +1,202 @@
+{
+ "security": {
+  "title": "Security",
+  "intro": "Security Your home. Always protected. Effortlessly. Experience a new level of peace of mind with intelligent security that works quietly in the background. Myers creates a seamless protection system where every camera, sensor, and alert is part of a unified ecosystem always watching, always ready. Stay connected to your home wherever you are. Receive real-time insights, instant notifications, and full visibility all from a single, beautifully designed app. Because true security isn’t just about safety it’s about confidence, control, and calm . <div data-delay=\"10000\" data-animation=\"slide\"",
+  "slides": [
+   {
+    "img": "security-d-1",
+    "title": "Total Control.<br>Complete<br><em>peace of mind.</em>",
+    "sub": "High-performance surveillance system with 5MP cameras, 24/7 monitoring and remote access from anywhere.",
+    "features": [
+     "High Resolution",
+     "24/7 Monitoring",
+     "Remote access",
+     "PoE Technology"
+    ]
+   },
+   {
+    "img": "security-d-2",
+    "title": "See everything<br><em>in real time.</em>",
+    "sub": "Monitor your home with crystal-clear video and intelligent tracking - anytime, anywhere.",
+    "features": [
+     "High Resolution",
+     "Wide Viewing Angle",
+     "Remote access",
+     "Smart Motion Detection"
+    ]
+   },
+   {
+    "img": "security-d-3",
+    "title": "Stay informed<br><em>instantly.</em>",
+    "sub": "Receive real-time alerts, review activity and manage your system through a powerful mobile app.",
+    "features": [
+     "Instant Alerts",
+     "Live & Recorded Video",
+     "Control Anywhere",
+     "Smart Motion Detection"
+    ]
+   },
+   {
+    "img": "security-d-4",
+    "title": "Control everything.<br><em>From anywhere</em>",
+    "sub": "Manage your cameras, review footage and customize settings - all from one powerful app.",
+    "features": [
+     "Instant Alerts",
+     "Live & Recorded Video",
+     "Control Anywhere",
+     "Smart Motion Detection"
+    ]
+   }
+  ]
+ },
+ "home": {
+  "title": "Smart home",
+  "intro": "Smart home A home that adapts to you. Welcome to a space where technology disappears, and comfort takes over. Myers Smart Home brings together lighting, climate, curtains, and devices into one intelligent ecosystem that responds to your lifestyle. Automate daily routines, create perfect атмосpheres, and control everything with a single touch or no touch at all. From morning light to evening relaxation, your home becomes intuitive, responsive, and effortlessly elegant. This is not automation. This is living smarter, without thinking about it . <div data-delay=\"10000\" data-animation=\"slide\"",
+  "slides": [
+   {
+    "img": "smart-home-d-1",
+    "title": "Your home.<em> Fully connected.</em>",
+    "sub": "Control devices, automate routines and manage your entire home from one system.",
+    "features": [
+     "One System",
+     "Remote Control",
+     "Instant Alerts",
+     "Secure & Reliable"
+    ]
+   },
+   {
+    "img": "smart-home-d-2",
+    "title": "Perfect temperature,<br>always.",
+    "sub": "Control heating systems with precision and comfort - anytime, anywhere.",
+    "features": [
+     "Precise Temperature Control",
+     "Wi-Fi connection",
+     "Remote access",
+     "Energy Efficient"
+    ]
+   },
+   {
+    "img": "smart-home-d-3",
+    "title": "Control<br><em>light</em> and <em>energy</em>",
+    "sub": "Manage lighting and power devices effortlessly with smart switches and automation",
+    "features": [
+     "Smart Lighting",
+     "Energy Management",
+     "Remote access",
+     "Safe & Reliable"
+    ]
+   },
+   {
+    "img": "smart-home-d-4",
+    "title": "Automate<br><em>everyday living</em>",
+    "sub": "Create smart routines, control curtains, devices and systems with a single touch.",
+    "features": [
+     "Curtain Control",
+     "Smart Automation",
+     "Remote access",
+     "Schedules & Routines"
+    ]
+   }
+  ]
+ },
+ "pet": {
+  "title": "Smart PET CARE",
+  "intro": "Smart PET CARE Care that feels like you’re always there. Your pets are family and they deserve attention, comfort, and consistency, even when you&#x27;re away. Myers Smart Pet Care creates a connected environment that keeps your pets safe, fed, and happy at all times. Monitor, interact, and manage their daily routine remotely through a single app from feeding to hydration and beyond. Because real care is not just about presence. it’s about connection, trust, and peace of mind . <div data-delay=\"10000\" data-animation=\"slide\"",
+  "slides": [
+   {
+    "img": "smart-pet-care-d-1",
+    "title": "Always there.<br>Even when<br><em>you’re not.</em>",
+    "sub": "Stay close to your pet - no matter where you are.",
+    "features": [
+     "Live view",
+     "Smart alerts",
+     "Remote access",
+     "Peace of mind"
+    ]
+   },
+   {
+    "img": "smart-pet-care-d-2",
+    "title": "Clean home.<br><em>Happy pet.</em>",
+    "sub": "Automatic cleaning and smart monitoring - less work, more comfort.",
+    "features": [
+     "Self Cleaning",
+     "Odor Control",
+     "Smart Stats",
+     "Safe for your Pet"
+    ]
+   },
+   {
+    "img": "smart-pet-care-d-3",
+    "title": "Fresh water.<br><em>Always there.</em>",
+    "sub": "Clean, flowing water that keeps your pet heathy and hydrated.",
+    "features": [
+     "Live view",
+     "Smart alerts",
+     "Remote access",
+     "Peace of mind"
+    ]
+   },
+   {
+    "img": "smart-pet-care-d-4",
+    "title": "Never miss<br><em>a meal.</em>",
+    "sub": "Automatic feeding with full control - even when you’re away.",
+    "features": [
+     "Schedule Meals",
+     "Adjust Portions",
+     "Control anywhere",
+     "Reliable & Safe"
+    ]
+   }
+  ]
+ },
+ "power": {
+  "title": "Myers power",
+  "intro": "Myers power Energy. Wherever life takes you. Power your world with a new generation of intelligent energy solutions. From home backup systems to portable power and solar technology, Myers Power is designed to keep everything running seamlessly. Built for independence, reliability, and sustainability, every product becomes part of a unified energy ecosystem that supports your lifestyle without limits. At home, outdoors, or on the move you stay powered, connected, and in control. Because energy is not just utility it’s freedom, confidence, and continuity . <div data-delay=\"10000\" data-animation=\"slide\"",
+  "slides": [
+   {
+    "img": "myers-pover-d-1",
+    "title": "Smart charging<br><em>for your electric life</em>",
+    "sub": "Fast, safe and reliable EV charging at home or no the go.",
+    "features": [
+     "Smart App Control",
+     "Fast Charging",
+     "Safe & Reliable",
+     "Built for Everyday"
+    ]
+   },
+   {
+    "img": "myers-pover-d-2",
+    "title": "Solar energy<br><em>whenever you go</em>",
+    "sub": "High-efficiency solar panels designed for portable and reliable power.",
+    "features": [
+     "Captures More Sunlight",
+     "Foldable & Portable",
+     "Durable & Reliable",
+     "Clean Energy"
+    ]
+   },
+   {
+    "img": "myers-pover-d-3",
+    "title": "Portable power<br><em>for what matters<br></em>most",
+    "sub": "Reliable energy on the go to keep your devices running, anytime.",
+    "features": [
+     "High Capacity Power",
+     "Fast Charging",
+     "Built to Protect",
+     "Travel Friendly"
+    ]
+   },
+   {
+    "img": "myers-pover-d-4",
+    "title": "Light up<br><em>your world</em>",
+    "sub": "Reliable solar lighting solution for every space and every moment.",
+    "features": [
+     "Solar Powered",
+     "Bright & Efficient",
+     "Durable & Reliable",
+     "Weather Resistant"
+    ]
+   }
+  ]
+ }
+}
