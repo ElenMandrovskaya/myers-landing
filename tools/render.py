@@ -309,16 +309,16 @@ page = f'''<!DOCTYPE html>
           <h2 class="h2" id="contact-title" style="margin-top:22px">Let’s design<br><em>your smart home.</em></h2>
           <p class="lead" style="margin-top:24px;max-width:440px">Tell us about your space and what matters to you. Our team will get back to you with a tailored proposal.</p>
           <div class="contact__details">
-            <a class="contact__row" href="mailto:info@myers.eu">{icon('mail')}info@myers.eu</a>
+            <a class="contact__row" href="mailto:info@myershome.eu">{icon('mail')}info@myershome.eu</a>
             <a class="contact__row" href="https://t.me/eugene1234_bot" target="_blank" rel="noopener">{icon('message-circle')}Support chat on Telegram</a>
             <span class="contact__row">{icon('map-pin')}Prague, Czech Republic</span>
           </div>
         </div>
         <form class="form" id="contact-form" action="FORM_ENDPOINT" method="post" data-reveal style="--d:.12s" novalidate
               data-msg-invalid="Please enter your name and a valid email."
-              data-msg-offline="The form is not connected yet. Please email us at info@myers.eu."
+              data-msg-offline="The form is not connected yet. Please email us at info@myershome.eu."
               data-msg-ok="Thank you! We’ve received your request and will be in touch soon."
-              data-msg-error="Something went wrong. Please try again or email info@myers.eu.">
+              data-msg-error="Something went wrong. Please try again or email info@myershome.eu.">
           <input type="hidden" name="language" value="en">
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -354,7 +354,7 @@ page = f'''<!DOCTYPE html>
           <h4>Support</h4>
           <ul role="list">
             <li><a href="#">Datasheets & Manuals</a></li>
-            <li><a href="https://t.me/eugene1234_bot" target="_blank" rel="noopener">Contact support</a></li>
+            <li><a href="#open-chat">Contact support</a></li>
             <li><a href="https://apps.apple.com/app/myers-home/id6448231744" target="_blank" rel="noopener">Myers Home for iOS</a></li>
             <li><a href="https://play.google.com/store/apps/details?id=com.partizan.doorbell" target="_blank" rel="noopener">Myers Home for Android</a></li>
           </ul>
@@ -362,7 +362,7 @@ page = f'''<!DOCTYPE html>
         <div>
           <h4>Contact</h4>
           <ul role="list">
-            <li><a href="mailto:info@myers.eu">info@myers.eu</a></li>
+            <li><a href="mailto:info@myershome.eu">info@myershome.eu</a></li>
             <li><a href="#contact">Contact form</a></li>
             <li><span style="color:var(--muted);font-size:15px">Prague, Czech Republic</span></li>
           </ul>
@@ -378,6 +378,7 @@ page = f'''<!DOCTYPE html>
 
   <script src="js/main.js?v=11"></script>
   <script src="js/cookies.js?v=2"></script>
+  <script src="https://support.partizan.global/widget-loader.js" data-widget-id="3" async></script>
 </body>
 </html>
 '''
