@@ -310,7 +310,7 @@ page = f'''<!DOCTYPE html>
           <p class="lead" style="margin-top:24px;max-width:440px">Tell us about your space and what matters to you. Our team will get back to you with a tailored proposal.</p>
           <div class="contact__details">
             <a class="contact__row" href="mailto:info@myershome.eu">{icon('mail')}info@myershome.eu</a>
-            <a class="contact__row" href="https://t.me/eugene1234_bot" target="_blank" rel="noopener">{icon('message-circle')}Support chat on Telegram</a>
+            <a class="contact__row" href="#open-chat">{icon('message-circle')}Support chat</a>
             <span class="contact__row">{icon('map-pin')}Prague, Czech Republic</span>
           </div>
         </div>
@@ -364,7 +364,7 @@ page = f'''<!DOCTYPE html>
           <ul role="list">
             <li><a href="mailto:info@myershome.eu">info@myershome.eu</a></li>
             <li><a href="#contact">Contact form</a></li>
-            <li><span style="color:var(--muted);font-size:15px">Prague, Czech Republic</span></li>
+            <li><span style="color:var(--muted);font-size:15px;line-height:1.6">Křesomyslova 384/17,<br>140 00 Prague 4 – Nusle,<br>Czech Republic</span></li>
           </ul>
         </div>
       </div>
