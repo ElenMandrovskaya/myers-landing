@@ -14,6 +14,41 @@
   var VERSION = 1; // bump to ask everyone again (e.g. after adding a new tool)
   var banner, dialog;
 
+  /* Texts per page language (<html lang>); English is the fallback. */
+  var TEXTS = {
+    en: {
+      region: 'Cookie consent', title: 'We value your privacy',
+      text: 'We use essential cookies to make this site work. With your consent, we’d also like to use analytics and marketing cookies to understand how the site is used and to improve it. You can change your choice at any time.',
+      more: 'Learn more', settings: 'Settings', reject: 'Reject all', accept: 'Accept all',
+      modalTitle: 'Cookie settings', close: 'Close', save: 'Save choices',
+      lead: 'Choose which cookies we may use. Essential cookies are always on because the site can’t work without them. Details are in our ', policy: 'Privacy Policy',
+      necessary: 'Essential', necessaryText: 'Needed for basic functions such as remembering this choice. Always active.',
+      analytics: 'Analytics', analyticsText: 'Help us understand how visitors use the site so we can improve it. Data is aggregated.',
+      marketing: 'Marketing', marketingText: 'Used to measure our campaigns and show you relevant Myers ads on other platforms.'
+    },
+    cs: {
+      region: 'Souhlas s cookies', title: 'Vážíme si vašeho soukromí',
+      text: 'Používáme nezbytné cookies, aby tento web fungoval. S vaším souhlasem bychom rádi používali také analytické a marketingové cookies, abychom zjistili, jak se web používá, a mohli jej zlepšovat. Své rozhodnutí můžete kdykoli změnit.',
+      more: 'Více informací', settings: 'Nastavení', reject: 'Odmítnout vše', accept: 'Přijmout vše',
+      modalTitle: 'Nastavení cookies', close: 'Zavřít', save: 'Uložit výběr',
+      lead: 'Vyberte, které cookies smíme používat. Nezbytné cookies jsou vždy zapnuté, protože bez nich web nemůže fungovat. Podrobnosti najdete v našich ', policy: 'Zásadách ochrany osobních údajů',
+      necessary: 'Nezbytné', necessaryText: 'Potřebné pro základní funkce, například zapamatování této volby. Vždy aktivní.',
+      analytics: 'Analytické', analyticsText: 'Pomáhají nám pochopit, jak návštěvníci web používají, abychom jej mohli zlepšovat. Data jsou agregovaná.',
+      marketing: 'Marketingové', marketingText: 'Slouží k měření našich kampaní a k zobrazování relevantní reklamy Myers na jiných platformách.'
+    },
+    de: {
+      region: 'Cookie-Einwilligung', title: 'Ihre Privatsphäre ist uns wichtig',
+      text: 'Wir verwenden notwendige Cookies, damit diese Website funktioniert. Mit Ihrer Einwilligung möchten wir außerdem Analyse- und Marketing-Cookies einsetzen, um zu verstehen, wie die Website genutzt wird, und sie zu verbessern. Sie können Ihre Auswahl jederzeit ändern.',
+      more: 'Mehr erfahren', settings: 'Einstellungen', reject: 'Alle ablehnen', accept: 'Alle akzeptieren',
+      modalTitle: 'Cookie-Einstellungen', close: 'Schließen', save: 'Auswahl speichern',
+      lead: 'Wählen Sie, welche Cookies wir verwenden dürfen. Notwendige Cookies sind immer aktiv, da die Website ohne sie nicht funktioniert. Details finden Sie in unserer ', policy: 'Datenschutzerklärung',
+      necessary: 'Notwendig', necessaryText: 'Für Grundfunktionen erforderlich, etwa um diese Auswahl zu speichern. Immer aktiv.',
+      analytics: 'Analyse', analyticsText: 'Helfen uns zu verstehen, wie Besucher die Website nutzen, damit wir sie verbessern können. Die Daten sind aggregiert.',
+      marketing: 'Marketing', marketingText: 'Dienen der Messung unserer Kampagnen und der Anzeige relevanter Myers-Werbung auf anderen Plattformen.'
+    }
+  };
+  var L = TEXTS[(document.documentElement.lang || 'en').slice(0, 2)] || TEXTS.en;
+
   function read() {
     try {
       var c = JSON.parse(localStorage.getItem(KEY));
@@ -52,15 +87,15 @@
 
   function buildBanner() {
     banner = el(
-      '<div class="cookie" role="region" aria-label="Cookie consent">' +
+      '<div class="cookie" role="region" aria-label="' + L.region + '">' +
         '<div class="cookie__text">' +
-          '<strong>We value your privacy</strong>' +
-          '<p>We use essential cookies to make this site work. With your consent, we’d also like to use analytics and marketing cookies to understand how the site is used and to improve it. You can change your choice at any time. <a href="privacy.html#cookies">Learn more</a></p>' +
+          '<strong>' + L.title + '</strong>' +
+          '<p>' + L.text + ' <a href="privacy.html#cookies">' + L.more + '</a></p>' +
         '</div>' +
         '<div class="cookie__actions">' +
-          '<button type="button" class="btn btn--ghost btn--sm" data-c="settings">Settings</button>' +
-          '<button type="button" class="btn btn--ghost btn--sm" data-c="reject">Reject all</button>' +
-          '<button type="button" class="btn btn--gold btn--sm" data-c="accept">Accept all</button>' +
+          '<button type="button" class="btn btn--ghost btn--sm" data-c="settings">' + L.settings + '</button>' +
+          '<button type="button" class="btn btn--ghost btn--sm" data-c="reject">' + L.reject + '</button>' +
+          '<button type="button" class="btn btn--gold btn--sm" data-c="accept">' + L.accept + '</button>' +
         '</div>' +
       '</div>'
     );
@@ -96,17 +131,17 @@
       '<dialog class="cookie-modal" aria-labelledby="cookie-modal-title">' +
         '<form method="dialog" class="cookie-modal__inner">' +
           '<div class="cookie-modal__head">' +
-            '<h2 id="cookie-modal-title">Cookie settings</h2>' +
-            '<button type="button" class="cookie-modal__close" data-c="close" aria-label="Close">×</button>' +
+            '<h2 id="cookie-modal-title">' + L.modalTitle + '</h2>' +
+            '<button type="button" class="cookie-modal__close" data-c="close" aria-label="' + L.close + '">×</button>' +
           '</div>' +
-          '<p class="cookie-modal__lead">Choose which cookies we may use. Essential cookies are always on because the site can’t work without them. Details are in our <a href="privacy.html#cookies">Privacy Policy</a>.</p>' +
-          row('necessary', 'Essential', 'Needed for basic functions such as remembering this choice. Always active.', true) +
-          row('analytics', 'Analytics', 'Help us understand how visitors use the site so we can improve it. Data is aggregated.', false) +
-          row('marketing', 'Marketing', 'Used to measure our campaigns and show you relevant Myers ads on other platforms.', false) +
+          '<p class="cookie-modal__lead">' + L.lead + '<a href="privacy.html#cookies">' + L.policy + '</a>.</p>' +
+          row('necessary', L.necessary, L.necessaryText, true) +
+          row('analytics', L.analytics, L.analyticsText, false) +
+          row('marketing', L.marketing, L.marketingText, false) +
           '<div class="cookie-modal__foot">' +
-            '<button type="button" class="btn btn--ghost btn--sm" data-c="reject">Reject all</button>' +
-            '<button type="button" class="btn btn--ghost btn--sm" data-c="save">Save choices</button>' +
-            '<button type="button" class="btn btn--gold btn--sm" data-c="accept">Accept all</button>' +
+            '<button type="button" class="btn btn--ghost btn--sm" data-c="reject">' + L.reject + '</button>' +
+            '<button type="button" class="btn btn--ghost btn--sm" data-c="save">' + L.save + '</button>' +
+            '<button type="button" class="btn btn--gold btn--sm" data-c="accept">' + L.accept + '</button>' +
           '</div>' +
         '</form>' +
       '</dialog>'

@@ -193,16 +193,22 @@
     function say(msg, ok) { status.textContent = msg; status.className = 'form__status ' + (ok ? 'is-ok' : 'is-error'); }
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      if (!form.checkValidity()) { say('Please enter your name and a valid email.', false); form.reportValidity(); return; }
-      if (form.action.indexOf('FORM_ENDPOINT') !== -1) { say('The form is not connected yet. Please email us at info@myers.eu.', false); return; }
+      if (!form.checkValidity()) { say(form.dataset.msgInvalid, false); form.reportValidity(); return; }
+      if (form.action.indexOf('FORM_ENDPOINT') !== -1) { say(form.dataset.msgOffline, false); return; }
       var btn = $('button[type=submit]', form);
       btn.disabled = true;
       fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say('Thank you! We’ve received your request and will be in touch soon.', true); })
-        .catch(function () { say('Something went wrong. Please try again or email info@myers.eu.', false); })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say(form.dataset.msgOk, true); })
+        .catch(function () { say(form.dataset.msgError, false); })
         .then(function () { btn.disabled = false; });
     });
   }
+
+  /* ---------- Language switcher: remember the choice ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('.lang a');
+    if (a) { try { localStorage.setItem('myers-lang', a.getAttribute('hreflang')); } catch (err) {} }
+  });
 
   /* ---------- Footer year ---------- */
   $$('[data-year]').forEach(function (el) { el.textContent = new Date().getFullYear(); });

@@ -32,3 +32,18 @@ Settings → Pages → Deploy from a branch → `main` / root. For the custom do
 - Fonts (Inter, Inter Tight; variable, Latin + Latin Extended) live in `fonts/` and are declared at the top of `css/main.css`. Nothing is loaded from Google.
 - Icons are inlined as SVG by `tools/render.py` from `tools/icons/*.svg` (Lucide 0.460.0, ISC license). To use a new icon, download it to `tools/icons/<name>.svg` from `https://unpkg.com/lucide-static@0.460.0/icons/<name>.svg`, then re-run `render.py` and `legal.py`.
 - The site makes no third-party requests on load, apart from the product video links the user clicks.
+
+## Languages (English, Czech, German)
+
+- English is the source: `tools/render.py` (landing, content in `tools/content.json`) and `tools/legal.py` (privacy, terms) write the English pages.
+- `tools/i18n.py` translates them with the dictionaries `tools/i18n/cs.json` and `tools/i18n/de.json` (key = the English string exactly as in the HTML) and writes `cs/` and `de/`. It also adds the language switcher, `hreflang` and canonical links.
+- Full rebuild after any change:
+
+  ```
+  python3 tools/render.py && python3 tools/legal.py && python3 tools/i18n.py
+  ```
+- Changed or added an English text? Run `python3 tools/i18n.py --check`: it lists strings that have no translation yet (they show in English until you add them to the JSON files). `--keys` rewrites `tools/i18n/_keys.json` with all current English strings.
+- Cookie banner texts live in `js/cookies.js` (`TEXTS`); form messages are `data-msg-*` attributes on the form.
+- First visit: the English page sends visitors whose browser language is Czech or German to `cs/` or `de/`; the choice made with the switcher is remembered in `localStorage` (`myers-lang`).
+- When the real domain is known, change `SITE` in `tools/i18n.py` (and the og:image URL in `tools/render.py`).
+- Have the Czech and German legal texts reviewed by a lawyer or native speaker.

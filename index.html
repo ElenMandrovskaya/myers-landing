@@ -6,6 +6,16 @@
   <title>Myers — Smart home, security & energy</title>
   <meta name="description" content="Myers brings security, smart home, pet care and power into one quiet, intelligent ecosystem. Where comfort meets intelligence.">
   <meta name="theme-color" content="#060709">
+  <!--SEO-->
+  <link rel="canonical" href="https://elenmandrovskaya.github.io/myers-landing/">
+  <link rel="alternate" hreflang="en" href="https://elenmandrovskaya.github.io/myers-landing/">
+  <link rel="alternate" hreflang="cs" href="https://elenmandrovskaya.github.io/myers-landing/cs/">
+  <link rel="alternate" hreflang="de" href="https://elenmandrovskaya.github.io/myers-landing/de/">
+  <link rel="alternate" hreflang="x-default" href="https://elenmandrovskaya.github.io/myers-landing/">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:url" content="https://elenmandrovskaya.github.io/myers-landing/">
+  <script>(function(){try{var l=localStorage.getItem("myers-lang")||((navigator.languages&&navigator.languages[0])||navigator.language||"").slice(0,2).toLowerCase();if(l==="cs"||l==="de")location.replace(l+"/"+location.hash)}catch(e){}})()</script>
+  <!--/SEO-->
   <meta property="og:title" content="Myers — Where comfort meets intelligence">
   <meta property="og:description" content="Security, comfort and energy in one intelligent system.">
   <meta name="robots" content="noindex, nofollow">
@@ -22,7 +32,7 @@
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="css/main.css?v=19">
+  <link rel="stylesheet" href="css/main.css?v=23">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -38,6 +48,7 @@
         <a href="#app">App</a>
       </nav>
       <a class="btn btn--ghost btn--sm header__cta" href="#contact">Get in touch</a>
+      <!--LANG--><div class="lang" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="cs/" hreflang="cs" lang="cs" title="Čeština">CS</a><a href="de/" hreflang="de" lang="de" title="Deutsch">DE</a></div><!--/LANG-->
       <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </header>
@@ -49,6 +60,7 @@
     <a class="mobile-menu__link" href="#power">Myers Power</a>
     <a class="mobile-menu__link" href="#app">App</a>
     <a class="btn btn--gold" href="#contact">Get in touch <svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14" /><path d="m12 5 7 7-7 7" /></svg></a>
+    <!--LANG-M--><div class="lang lang--menu" role="group" aria-label="Language"><a href="./" hreflang="en" lang="en" title="English" aria-current="true">EN</a><a href="cs/" hreflang="cs" lang="cs" title="Čeština">CS</a><a href="de/" hreflang="de" lang="de" title="Deutsch">DE</a></div><!--/LANG-M-->
   </div>
 
   <main>
@@ -490,7 +502,12 @@
             <span class="contact__row"><svg class="lucide" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /><circle cx="12" cy="10" r="3" /></svg>Prague, Czech Republic</span>
           </div>
         </div>
-        <form class="form" id="contact-form" action="FORM_ENDPOINT" method="post" data-reveal style="--d:.12s" novalidate>
+        <form class="form" id="contact-form" action="FORM_ENDPOINT" method="post" data-reveal style="--d:.12s" novalidate
+              data-msg-invalid="Please enter your name and a valid email."
+              data-msg-offline="The form is not connected yet. Please email us at info@myers.eu."
+              data-msg-ok="Thank you! We’ve received your request and will be in touch soon."
+              data-msg-error="Something went wrong. Please try again or email info@myers.eu.">
+          <input type="hidden" name="language" value="en">
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="field field--full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -547,7 +564,7 @@
   </footer>
 
 
-  <script src="js/main.js?v=9"></script>
-  <script src="js/cookies.js?v=1"></script>
+  <script src="js/main.js?v=11"></script>
+  <script src="js/cookies.js?v=2"></script>
 </body>
 </html>

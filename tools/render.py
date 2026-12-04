@@ -147,6 +147,7 @@ page = f'''<!DOCTYPE html>
   <title>Myers — Smart home, security & energy</title>
   <meta name="description" content="Myers brings security, smart home, pet care and power into one quiet, intelligent ecosystem. Where comfort meets intelligence.">
   <meta name="theme-color" content="#060709">
+  <!--SEO-->
   <meta property="og:title" content="Myers — Where comfort meets intelligence">
   <meta property="og:description" content="Security, comfort and energy in one intelligent system.">
   <meta name="robots" content="noindex, nofollow">
@@ -163,7 +164,7 @@ page = f'''<!DOCTYPE html>
   <link rel="preload" href="fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/inter-tight-latin.woff2" as="font" type="font/woff2" crossorigin>
   
-  <link rel="stylesheet" href="css/main.css?v=19">
+  <link rel="stylesheet" href="css/main.css?v=23">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
@@ -179,6 +180,7 @@ page = f'''<!DOCTYPE html>
         <a href="#app">App</a>
       </nav>
       <a class="btn btn--ghost btn--sm header__cta" href="#contact">Get in touch</a>
+      <!--LANG-->
       <button class="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu"><span></span><span></span></button>
     </div>
   </header>
@@ -190,6 +192,7 @@ page = f'''<!DOCTYPE html>
     <a class="mobile-menu__link" href="#power">Myers Power</a>
     <a class="mobile-menu__link" href="#app">App</a>
     <a class="btn btn--gold" href="#contact">Get in touch {icon('arrow-right')}</a>
+    <!--LANG-M-->
   </div>
 
   <main>
@@ -311,7 +314,12 @@ page = f'''<!DOCTYPE html>
             <span class="contact__row">{icon('map-pin')}Prague, Czech Republic</span>
           </div>
         </div>
-        <form class="form" id="contact-form" action="FORM_ENDPOINT" method="post" data-reveal style="--d:.12s" novalidate>
+        <form class="form" id="contact-form" action="FORM_ENDPOINT" method="post" data-reveal style="--d:.12s" novalidate
+              data-msg-invalid="Please enter your name and a valid email."
+              data-msg-offline="The form is not connected yet. Please email us at info@myers.eu."
+              data-msg-ok="Thank you! We’ve received your request and will be in touch soon."
+              data-msg-error="Something went wrong. Please try again or email info@myers.eu.">
+          <input type="hidden" name="language" value="en">
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="field field--full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
@@ -368,8 +376,8 @@ page = f'''<!DOCTYPE html>
   </footer>
 
 
-  <script src="js/main.js?v=9"></script>
-  <script src="js/cookies.js?v=1"></script>
+  <script src="js/main.js?v=11"></script>
+  <script src="js/cookies.js?v=2"></script>
 </body>
 </html>
 '''
