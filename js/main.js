@@ -215,7 +215,6 @@
         table([['Consent to data processing', data.get('consent') ? 'Yes (GDPR), given ' + new Date().toISOString() : 'No'], ['Language', v('language')], ['Page', location.href], ['Referrer', document.referrer], ['E-shop', form.dataset.eshop]]) +
         '</div></div></div>';
       var body = new URLSearchParams();
-      body.set('eshop', form.dataset.eshop);
       body.set('subject', 'Contact request: ' + v('name') + ' \u2014 Myers landing');
       body.set('body', html);
       fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: body.toString(), credentials: 'omit', cache: 'no-store' })
