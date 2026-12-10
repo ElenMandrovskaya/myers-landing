@@ -27,7 +27,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 I18N = ROOT / 'tools' / 'i18n'
-SITE = 'https://myershome.eu/'   # change when the real domain is known
+SITE = 'https://elenmandrovskaya.github.io/myers-landing/'   # change when the real domain is known
 PAGES = ['index.html', 'privacy.html', 'terms.html']
 
 LANGS = {            # code: (switcher label, name, og:locale, label for the switcher group)
