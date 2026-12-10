@@ -191,13 +191,34 @@
   if (form) {
     var status = $('.form__status', form);
     function say(msg, ok) { status.textContent = msg; status.className = 'form__status ' + (ok ? 'is-ok' : 'is-error'); }
+    form.addEventListener('change', function (e) { if (e.target.name === 'consent') e.target.closest('.check').classList.remove('is-invalid'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      var consent = form.elements.consent;
+      if (consent && !consent.checked) { consent.closest('.check').classList.add('is-invalid'); say(form.dataset.msgConsent, false); consent.focus(); return; }
       if (!form.checkValidity()) { say(form.dataset.msgInvalid, false); form.reportValidity(); return; }
-      if (form.action.indexOf('FORM_ENDPOINT') !== -1) { say(form.dataset.msgOffline, false); return; }
       var btn = $('button[type=submit]', form);
       btn.disabled = true;
-      fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
+      var data = new FormData(form);
+      var v = function (k) { return String(data.get(k) || '').trim(); };
+      var esc = function (t) { return t.replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+      var table = function (rows) { return '<table cellpadding="0" cellspacing="0">' + rows.map(function (r) { return row(r[0], r[1]); }).join('') + '</table>'; };
+      var G = '#DB9D55', row = function (k, val) { return '<tr><td style="padding:10px 18px 10px 0;color:#85838A;font-size:13px;vertical-align:top;white-space:nowrap;">' + esc(k) + '</td><td style="padding:10px 0;color:#F7F6F6;font-size:15px;line-height:1.5;vertical-align:top;word-break:break-word;">' + esc(val || '—') + '</td></tr>'; };
+      var h3 = function (t) { return '<div style="margin:26px 0 6px;padding-top:22px;border-top:1px solid #2A2D33;color:' + G + ';font-size:12px;font-weight:bold;letter-spacing:.14em;text-transform:uppercase;">' + t + '</div>'; };
+      var html = '<div style="padding:28px 12px;background:#060709;font-family:Arial,Helvetica,sans-serif;"><div style="max-width:640px;margin:auto;background:#0C0E11;border:1px solid #2A2D33;border-radius:16px;overflow:hidden">' +
+        '<div style="padding:30px 32px;background:#060709;border-bottom:3px solid ' + G + '"><div style="color:#F4C584;font-size:26px;font-weight:bold;letter-spacing:.32em;">MYERS</div>' +
+        '<div style="color:#F7F6F6;font-size:18px;margin-top:14px;">New contact request</div><div style="color:#85838A;font-size:13px;margin-top:6px;">Where comfort meets intelligence.</div></div>' +
+        '<div style="padding:8px 32px 30px">' + h3('Customer') +
+        table([['Name', v('name')], ['Email', v('email')], ['Phone', v('phone')]]) +
+        h3('Message') + '<div style="color:#F7F6F6;font-size:15px;line-height:1.6;white-space:pre-wrap;word-break:break-word;">' + esc(v('message') || '—') + '</div>' +
+        h3('Details') +
+        table([['Consent to data processing', data.get('consent') ? 'Yes (GDPR), given ' + new Date().toISOString() : 'No'], ['Language', v('language')], ['Page', location.href], ['Referrer', document.referrer], ['E-shop', form.dataset.eshop]]) +
+        '</div></div></div>';
+      var body = new URLSearchParams();
+      body.set('eshop', form.dataset.eshop);
+      body.set('subject', 'Contact request: ' + v('name') + ' \u2014 Myers landing');
+      body.set('body', html);
+      fetch(form.action, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded;charset=UTF-8' }, body: body.toString(), credentials: 'omit', cache: 'no-store' })
         .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); say(form.dataset.msgOk, true); })
         .catch(function () { say(form.dataset.msgError, false); })
         .then(function () { btn.disabled = false; });

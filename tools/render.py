@@ -152,11 +152,11 @@ page = f'''<!DOCTYPE html>
   <meta property="og:description" content="Security, comfort and energy in one intelligent system.">
   <meta name="robots" content="noindex, nofollow">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://elenmandrovskaya.github.io/myers-landing/media/og-image.jpg">
+  <meta property="og:image" content="https://myershome.eu/media/og-image.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://elenmandrovskaya.github.io/myers-landing/media/og-image.jpg">
+  <meta name="twitter:image" content="https://myershome.eu/media/og-image.jpg">
   <link rel="icon" href="favicon.ico?v=2" sizes="48x48">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=2">
   <link rel="icon" type="image/png" sizes="192x192" href="favicon-192.png?v=2">
@@ -314,9 +314,9 @@ page = f'''<!DOCTYPE html>
             <span class="contact__row">{icon('map-pin')}Prague, Czech Republic</span>
           </div>
         </div>
-        <form class="form" id="contact-form" action="FORM_ENDPOINT" method="post" data-reveal style="--d:.12s" novalidate
+        <form class="form" id="contact-form" action="https://my.partizancloud.com/access/f12cc57c-3d68-47e8-be7b-f5ad28cac4c2/sendEshopFeedback" method="post" data-eshop="myers" data-reveal style="--d:.12s" novalidate
               data-msg-invalid="Please enter your name and a valid email."
-              data-msg-offline="The form is not connected yet. Please email us at info@myershome.eu."
+              data-msg-consent="Please confirm your consent to the processing of your personal data."
               data-msg-ok="Thank you! We’ve received your request and will be in touch soon."
               data-msg-error="Something went wrong. Please try again or email info@myershome.eu.">
           <input type="hidden" name="language" value="en">
@@ -324,9 +324,10 @@ page = f'''<!DOCTYPE html>
           <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="field field--full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           <div class="field field--full"><label for="f-msg">How can we help?</label><textarea id="f-msg" name="message" placeholder="Home size, systems you’re interested in, timing…"></textarea></div>
+          <div class="field--full field--check"><label class="check" for="f-consent"><input id="f-consent" name="consent" type="checkbox" value="yes" required><span>I agree to the processing of my personal data to handle my request, as described in the <a href="privacy.html">Privacy Policy</a>.</span></label></div>
           <div class="form__status" role="status" aria-live="polite"></div>
           <div class="form__foot">
-            <p class="form__note">By sending this form you agree to be contacted about your request. See our <a href="privacy.html">Privacy Policy</a>.</p>
+            <p class="form__note">We use your details only to reply to your request. You can withdraw your consent at any time by writing to info@myershome.eu.</p>
             <button class="btn btn--gold" type="submit">Send request {icon('send')}</button>
           </div>
         </form>
