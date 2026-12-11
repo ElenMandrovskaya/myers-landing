@@ -320,6 +320,7 @@ page = f'''<!DOCTYPE html>
               data-msg-ok="Thank you! We’ve received your request and will be in touch soon."
               data-msg-error="Something went wrong. Please try again or email info@myershome.eu.">
           <input type="hidden" name="language" value="en">
+          <div class="hp" aria-hidden="true"><input type="text" name="hp_contact" tabindex="-1" autocomplete="off"></div>
           <div class="field"><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
           <div class="field"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel"></div>
           <div class="field field--full"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>

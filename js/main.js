@@ -190,10 +190,14 @@
   var form = $('#contact-form');
   if (form) {
     var status = $('.form__status', form);
+    var openedAt = Date.now();
     function say(msg, ok) { status.textContent = msg; status.className = 'form__status ' + (ok ? 'is-ok' : 'is-error'); }
     form.addEventListener('change', function (e) { if (e.target.name === 'consent') e.target.closest('.check').classList.remove('is-invalid'); });
     form.addEventListener('submit', function (e) {
       e.preventDefault();
+      /* spam: hidden trap field filled, or submitted faster than a person can (<3 s after page load) -> pretend success, send nothing */
+      var trap = form.elements.hp_contact;
+      if ((trap && trap.value) || Date.now() - openedAt < 3000) { form.reset(); say(form.dataset.msgOk, true); return; }
       var consent = form.elements.consent;
       if (consent && !consent.checked) { consent.closest('.check').classList.add('is-invalid'); say(form.dataset.msgConsent, false); consent.focus(); return; }
       if (!form.checkValidity()) { say(form.dataset.msgInvalid, false); form.reportValidity(); return; }

@@ -727,3 +727,6 @@ a.contact__row:hover { color: var(--text); }
 .check input:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 .check a { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
 .check.is-invalid input { border-color: #E5867B; }
+
+/* Spam trap: hidden from people */
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; opacity: 0; pointer-events: none; }
