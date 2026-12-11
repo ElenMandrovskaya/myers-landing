@@ -11,6 +11,15 @@
   onScroll();
   window.addEventListener('scroll', onScroll, { passive: true });
 
+  /* ---------- "Back to top" and logo: the #top anchor is the fixed header, so scroll explicitly ---------- */
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href="#top"]');
+    if (!a) return;
+    e.preventDefault();
+    window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    if (history.replaceState) history.replaceState(null, '', location.pathname + location.search);
+  });
+
   /* ---------- Active nav link ---------- */
   var navLinks = $$('.nav a');
   if ('IntersectionObserver' in window) {
