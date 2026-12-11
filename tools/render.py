@@ -364,7 +364,6 @@ page = f'''<!DOCTYPE html>
           <h4>Contact</h4>
           <ul role="list">
             <li><a href="mailto:info@myershome.eu">info@myershome.eu</a></li>
-            <li><a href="#contact">Contact form</a></li>
             <li><span style="color:var(--muted);font-size:15px;line-height:1.6">Křesomyslova 384/17,<br>140 00 Prague 4 – Nusle,<br>Czech Republic</span></li>
           </ul>
         </div>
